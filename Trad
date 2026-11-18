@@ -392,7 +392,8 @@
     "Follow": "Suivre",
     "Sequential delay": "Délai séquentiel",
     "Loop explosion": "Explosion en boucle",
-    "Kick Notify": "Notification d'expulsion"
+    "Kick Notify": "Notification d'expulsion",
+    "strength": "Force"
   },
   "Spanish": {
     "Midi Text": "Texto Midi",
@@ -787,7 +788,8 @@
     "Follow": "Seguir",
     "Sequential delay": "Retraso secuencial",
     "Loop explosion": "Explosión en bucle",
-    "Kick Notify": "Notificación de expulsión"
+    "Kick Notify": "Notificación de expulsión",
+    "strength": "Fuerza"
   },
   "German": {
     "Midi Text": "Midi-Text",
@@ -1182,7 +1184,8 @@
     "Follow": "Folgen",
     "Sequential delay": "Sequenzielle Verzögerung",
     "Loop explosion": "Explosion in Schleife",
-    "Kick Notify": "Rauswurf-Benachrichtigung"
+    "Kick Notify": "Rauswurf-Benachrichtigung",
+    "strength": "Stärke"
   },
   "Portuguese": {
     "Midi Text": "Texto Midi",
@@ -1577,7 +1580,8 @@
     "Follow": "Seguir",
     "Sequential delay": "Atraso sequencial",
     "Loop explosion": "Explosão em loop",
-    "Kick Notify": "Notificação de expulsão"
+    "Kick Notify": "Notificação de expulsão",
+    "strength": "Força"
   },
   "Italian": {
     "Midi Text": "Testo Midi",
@@ -1972,7 +1976,8 @@
     "Follow": "Segui",
     "Sequential delay": "Ritardo sequenziale",
     "Loop explosion": "Esplosione in loop",
-    "Kick Notify": "Notifica di espulsione"
+    "Kick Notify": "Notifica di espulsione",
+    "strength": "Forza"
   },
   "Russian": {
     "Midi Text": "Текст Midi",
@@ -2367,7 +2372,8 @@
     "Follow": "Следовать",
     "Sequential delay": "Последовательная задержка",
     "Loop explosion": "Взрыв в цикле",
-    "Kick Notify": "Уведомление о кике"
+    "Kick Notify": "Уведомление о кике",
+    "strength": "Сила"
   },
   "Chinese": {
     "Midi Text": "Midi 文本",
@@ -2762,7 +2768,8 @@
     "Follow": "跟随",
     "Sequential delay": "顺序延迟",
     "Loop explosion": "循环爆炸",
-    "Kick Notify": "踢出通知"
+    "Kick Notify": "踢出通知",
+    "strength": "力量"
   },
   "Korean": {
     "Midi Text": "Midi 텍스트",
@@ -3157,6 +3164,7 @@
     "Follow": "따라가기",
     "Sequential delay": "순차적 지연",
     "Loop explosion": "반복 폭발",
-    "Kick Notify": "강퇴 알림"
+    "Kick Notify": "강퇴 알림",
+    "strength": "힘"
   }
 }

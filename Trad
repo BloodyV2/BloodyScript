@@ -393,7 +393,10 @@
     "Sequential delay": "Délai séquentiel",
     "Loop explosion": "Explosion en boucle",
     "Kick Notify": "Notification d'expulsion",
-    "strength": "Force"
+    "strength": "Force",
+    "Spawn Super Bomb": "Faire apparaître une super bombe",
+    "Poisoned Gift": "Cadeau empoisonné",
+    "Auto Spawn": "Apparition automatique"
   },
   "Spanish": {
     "Midi Text": "Texto Midi",
@@ -789,7 +792,10 @@
     "Sequential delay": "Retraso secuencial",
     "Loop explosion": "Explosión en bucle",
     "Kick Notify": "Notificación de expulsión",
-    "strength": "Fuerza"
+    "strength": "Fuerza",
+    "Spawn Super Bomb": "Generar súper bomba",
+    "Poisoned Gift": "Regalo envenenado",
+    "Auto Spawn": "Aparición automática"
   },
   "German": {
     "Midi Text": "Midi-Text",
@@ -1185,7 +1191,10 @@
     "Sequential delay": "Sequenzielle Verzögerung",
     "Loop explosion": "Explosion in Schleife",
     "Kick Notify": "Rauswurf-Benachrichtigung",
-    "strength": "Stärke"
+    "strength": "Stärke",
+    "Spawn Super Bomb": "Superbombe spawnen",
+    "Poisoned Gift": "Vergiftetes Geschenk",
+    "Auto Spawn": "Automatisches Spawnen"
   },
   "Portuguese": {
     "Midi Text": "Texto Midi",
@@ -1581,7 +1590,10 @@
     "Sequential delay": "Atraso sequencial",
     "Loop explosion": "Explosão em loop",
     "Kick Notify": "Notificação de expulsão",
-    "strength": "Força"
+    "strength": "Força",
+    "Spawn Super Bomb": "Gerar super bomba",
+    "Poisoned Gift": "Presente envenenado",
+    "Auto Spawn": "Spawn automático"
   },
   "Italian": {
     "Midi Text": "Testo Midi",
@@ -1977,7 +1989,10 @@
     "Sequential delay": "Ritardo sequenziale",
     "Loop explosion": "Esplosione in loop",
     "Kick Notify": "Notifica di espulsione",
-    "strength": "Forza"
+    "strength": "Forza",
+    "Spawn Super Bomb": "Genera super bomba",
+    "Poisoned Gift": "Regalo avvelenato",
+    "Auto Spawn": "Spawn automatico"
   },
   "Russian": {
     "Midi Text": "Текст Midi",
@@ -2373,7 +2388,10 @@
     "Sequential delay": "Последовательная задержка",
     "Loop explosion": "Взрыв в цикле",
     "Kick Notify": "Уведомление о кике",
-    "strength": "Сила"
+    "strength": "Сила",
+    "Spawn Super Bomb": "Заспавнить супербомбу",
+    "Poisoned Gift": "Отравленный подарок",
+    "Auto Spawn": "Автоспавн"
   },
   "Chinese": {
     "Midi Text": "Midi 文本",
@@ -2769,7 +2787,10 @@
     "Sequential delay": "顺序延迟",
     "Loop explosion": "循环爆炸",
     "Kick Notify": "踢出通知",
-    "strength": "力量"
+    "strength": "力量",
+    "Spawn Super Bomb": "生成超级炸弹",
+    "Poisoned Gift": "有毒的礼物",
+    "Auto Spawn": "自动生成"
   },
   "Korean": {
     "Midi Text": "Midi 텍스트",
@@ -3165,6 +3186,9 @@
     "Sequential delay": "순차적 지연",
     "Loop explosion": "반복 폭발",
     "Kick Notify": "강퇴 알림",
-    "strength": "힘"
+    "strength": "힘",
+    "Spawn Super Bomb": "슈퍼 폭탄 생성",
+    "Poisoned Gift": "독이 든 선물",
+    "Auto Spawn": "자동 생성"
   }
 }

@@ -32,7 +32,7 @@ local rotationRunning = false
 local RESIZE_BAR_HEIGHT = 28
 
 local assets = {
-	interFont = "rbxassetid://12187365364",
+	interFont = "rbxasset://fonts/families/RobotoMono.json", -- monospace (Resonance style)
 	userInfoBlurred = "rbxassetid://18824089198",
 	toggleBackground = "rbxassetid://18772190202",
 	togglerHead = "rbxassetid://18772309008",
@@ -48,6 +48,16 @@ local assets = {
 	sliderhead = "rbxassetid://18772834246",
     resizeIcon = "rbxassetid://6153965696",
 }
+
+--// Theme (black & red)
+local Theme = {
+	Accent = Color3.fromRGB(230, 30, 45),
+	Background = Color3.fromRGB(14, 14, 14),
+	Section = Color3.fromRGB(20, 20, 20),
+	Stroke = Color3.fromRGB(40, 40, 40),
+	Off = Color3.fromRGB(70, 70, 70),
+}
+MacLib.Theme = Theme
 
 local TRANSLATIONS_URL = "https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/Trad"
 
@@ -214,8 +224,8 @@ function MacLib:Window(Settings)
 	local base = Instance.new("Frame")
 	base.Name = "Base"
 	base.AnchorPoint = Vector2.new(0.5, 0.5)
-	base.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-	base.BackgroundTransparency = 0.1
+	base.BackgroundColor3 = Theme.Background
+	base.BackgroundTransparency = 0
 	base.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	base.BorderSizePixel = 0
 	base.Position = UDim2.fromScale(0.5, 0.5)
@@ -227,14 +237,14 @@ function MacLib:Window(Settings)
 
 	local baseUICorner = Instance.new("UICorner")
 	baseUICorner.Name = "BaseUICorner"
-	baseUICorner.CornerRadius = UDim.new(0, 10)
+	baseUICorner.CornerRadius = UDim.new(0, 4)
 	baseUICorner.Parent = base
 
 	local baseUIStroke = Instance.new("UIStroke")
 	baseUIStroke.Name = "BaseUIStroke"
 	baseUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	baseUIStroke.Color = Color3.fromRGB(255, 255, 255)
-	baseUIStroke.Transparency = 0.9
+	baseUIStroke.Color = Theme.Stroke
+	baseUIStroke.Transparency = 0
 	baseUIStroke.Parent = base
 
 	--base.Parent = macLib
@@ -251,7 +261,7 @@ function MacLib:Window(Settings)
 	local divider = Instance.new("Frame")
 	divider.Name = "Divider"
 	divider.AnchorPoint = Vector2.new(1, 0)
-	divider.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	divider.BackgroundColor3 = Theme.Stroke
 	divider.BackgroundTransparency = 0.2
 	divider.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	divider.BorderSizePixel = 0
@@ -409,7 +419,7 @@ function MacLib:Window(Settings)
 	local divider1 = Instance.new("Frame")
 	divider1.Name = "Divider"
 	divider1.AnchorPoint = Vector2.new(0, 1)
-	divider1.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	divider1.BackgroundColor3 = Theme.Stroke
 	divider1.BackgroundTransparency = 0.2
 	divider1.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	divider1.BorderSizePixel = 0
@@ -431,7 +441,7 @@ function MacLib:Window(Settings)
 	local divider2 = Instance.new("Frame")
 	divider2.Name = "Divider"
 	divider2.AnchorPoint = Vector2.new(0, 1)
-	divider2.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	divider2.BackgroundColor3 = Theme.Stroke
 	divider2.BackgroundTransparency = 0.2
 	divider2.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	divider2.BorderSizePixel = 0
@@ -470,11 +480,11 @@ function MacLib:Window(Settings)
 
 	local function ChangeGlobalSettingsButtonState(State)
 		if State == "Default" then
-			Tween(globalSettingsButton, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
+			Tween(globalSettingsButton, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
 				ImageTransparency = 0.5
 			}):Play()
 		elseif State == "Hover" then
-			Tween(globalSettingsButton, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
+			Tween(globalSettingsButton, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
 				ImageTransparency = 0.3
 			}):Play()
 		end
@@ -771,7 +781,7 @@ function MacLib:Window(Settings)
 		DefaultTransparency = 0.9,
 		HoverTransparency = 0.85,
 
-		EasingStyle = Enum.EasingStyle.Sine
+		EasingStyle = Enum.EasingStyle.Quint
 	}
 
 	local function ChangeState(State)
@@ -826,7 +836,7 @@ function MacLib:Window(Settings)
 	local divider4 = Instance.new("Frame")
 	divider4.Name = "Divider"
 	divider4.AnchorPoint = Vector2.new(0, 1)
-	divider4.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	divider4.BackgroundColor3 = Theme.Stroke
 	divider4.BackgroundTransparency = 0.2
 	divider4.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	divider4.BorderSizePixel = 0
@@ -879,11 +889,11 @@ function MacLib:Window(Settings)
 
 	local function ChangemoveIconState(State)
 		if State == "Default" then
-			Tween(moveIcon, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
+			Tween(moveIcon, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
 				ImageTransparency = 0.7
 			}):Play()
 		elseif State == "Hover" then
-			Tween(moveIcon, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
+			Tween(moveIcon, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
 				ImageTransparency = 0.4
 			}):Play()
 		end
@@ -1021,7 +1031,7 @@ local dragging_ = false
 
 	local resizeDivider = Instance.new("Frame")
 	resizeDivider.Name = "Divider"
-	resizeDivider.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	resizeDivider.BackgroundColor3 = Theme.Stroke
 	resizeDivider.BackgroundTransparency = 0.2
 	resizeDivider.BorderSizePixel = 0
 	resizeDivider.Size = UDim2.new(1, 0, 0, 1)
@@ -1047,7 +1057,7 @@ local dragging_ = false
 	local minSize = Settings.MinSize or Vector2.new(520, 360) 
 
 	local function setHandleTransparency(t)
-		Tween(resizeHandle, TweenInfo.new(0.2, Enum.EasingStyle.Sine), { ImageTransparency = t }):Play()
+		Tween(resizeHandle, TweenInfo.new(0.2, Enum.EasingStyle.Quint), { ImageTransparency = t }):Play()
 	end
 
 	resizeHandle.MouseEnter:Connect(function()
@@ -1104,7 +1114,7 @@ local dragging_ = false
 	local globalSettings = Instance.new("Frame")
 	globalSettings.Name = "GlobalSettings"
 	globalSettings.AutomaticSize = Enum.AutomaticSize.XY
-	globalSettings.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	globalSettings.BackgroundColor3 = Theme.Background
 	globalSettings.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	globalSettings.BorderSizePixel = 0
 	globalSettings.Position = UDim2.fromScale(0.298, 0.104)
@@ -1118,7 +1128,7 @@ local dragging_ = false
 
 	local globalSettingsUICorner = Instance.new("UICorner")
 	globalSettingsUICorner.Name = "GlobalSettingsUICorner"
-	globalSettingsUICorner.CornerRadius = UDim.new(0, 10)
+	globalSettingsUICorner.CornerRadius = UDim.new(0, 4)
 	globalSettingsUICorner.Parent = globalSettings
 
 	local globalSettingsUIPadding = Instance.new("UIPadding")
@@ -1563,7 +1573,7 @@ local dragging_ = false
 		local divider3 = Instance.new("Frame")
 		divider3.Name = "Divider"
 		divider3.AnchorPoint = Vector2.new(0.5, 1)
-		divider3.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+		divider3.BackgroundColor3 = Theme.Stroke
 		divider3.BackgroundTransparency = 0.2
 		divider3.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		divider3.BorderSizePixel = 0
@@ -1783,8 +1793,8 @@ local dragging_ = false
 				local section = Instance.new("Frame")
 				section.Name = "Section"
 				section.AutomaticSize = Enum.AutomaticSize.Y
-				section.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-				section.BackgroundTransparency = 0.98
+				section.BackgroundColor3 = Theme.Section
+				section.BackgroundTransparency = 0
 				section.BorderColor3 = Color3.fromRGB(0, 0, 0)
 				section.BorderSizePixel = 0
 				section.Position = UDim2.fromScale(0, 6.78e-08)
@@ -1794,13 +1804,14 @@ local dragging_ = false
 
 				local sectionUICorner = Instance.new("UICorner")
 				sectionUICorner.Name = "SectionUICorner"
+				sectionUICorner.CornerRadius = UDim.new(0, 4)
 				sectionUICorner.Parent = section
 
 				local sectionUIStroke = Instance.new("UIStroke")
 				sectionUIStroke.Name = "SectionUIStroke"
 				sectionUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-				sectionUIStroke.Color = Color3.fromRGB(255, 0, 0)
-				sectionUIStroke.Transparency = 0.2
+				sectionUIStroke.Color = Theme.Stroke
+				sectionUIStroke.Transparency = 0
 				sectionUIStroke.Parent = section
 
 				local sectionUIListLayout = Instance.new("UIListLayout")
@@ -1863,7 +1874,7 @@ local dragging_ = false
 						DefaultTransparency = 0.5,
 						HoverTransparency = 0.3,
 
-						EasingStyle = Enum.EasingStyle.Sine
+						EasingStyle = Enum.EasingStyle.Quint
 					}
 
 					local function ChangeState(State)
@@ -1915,8 +1926,8 @@ function SectionFunctions:Toggle(Settings, Flag)
 local ToggleFunctions = { Settings = Settings, IgnoreConfig = false, Class = "Toggle" }
 
 local ToggleColors = {
-Enabled = Color3.fromRGB(0, 255, 0),
-Disabled = Color3.fromRGB(255, 0, 0)
+Enabled = Theme.Accent,
+Disabled = Theme.Off
 }
 
 local toggle = Instance.new("Frame")
@@ -1989,11 +2000,11 @@ togglerHead.ImageTransparency = 0.8
 
 toggle1.Parent = toggle
 
-local toggle1Transparency = {Enabled = 0.5, Disabled = 0.75}
+local toggle1Transparency = {Enabled = 0.7, Disabled = 0.75}
 local togglerHeadTransparency = {Enabled = 0, Disabled = 0}
 
 local TweenSettings = {
-Info = TweenInfo.new(0.15, Enum.EasingStyle.Quad),
+Info = TweenInfo.new(0.15, Enum.EasingStyle.Quint),
 EnabledPosition = UDim2.new(1, 0, 0.5, 0),
 DisabledPosition = UDim2.new(0.5, 0, 0.5, 0),
 }
@@ -2008,7 +2019,8 @@ local function NewState(State, callback)
 	local color = State and ToggleColors.Enabled or ToggleColors.Disabled
 
 	Tween(toggle1, TweenSettings.Info, {
-		ImageTransparency = transparencyValues[1]
+		ImageTransparency = transparencyValues[1],
+		ImageColor3 = State and Theme.Accent or Color3.fromRGB(87, 86, 86)
 	}):Play()
 
 	Tween(togglerHead, TweenSettings.Info, {
@@ -2141,6 +2153,7 @@ end
 	local sliderHead = Instance.new("ImageButton")
 	sliderHead.Name = "SliderHead"
 	sliderHead.Image = assets.sliderhead
+	sliderHead.ImageColor3 = Theme.Accent
 	sliderHead.AnchorPoint = Vector2.new(0.5, 0.5)
 	sliderHead.BackgroundTransparency = 1
 	sliderHead.BorderSizePixel = 0
@@ -2731,13 +2744,13 @@ dropdownSelectedIcon.Parent = interact
 					local dropdownUIStroke = Instance.new("UIStroke")
 					dropdownUIStroke.Name = "DropdownUIStroke"
 					dropdownUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-					dropdownUIStroke.Color = Color3.fromRGB(255, 0, 0)
-					dropdownUIStroke.Transparency = 0.2
+					dropdownUIStroke.Color = Theme.Stroke
+					dropdownUIStroke.Transparency = 0
 					dropdownUIStroke.Parent = dropdown
 
 					local dropdownUICorner = Instance.new("UICorner")
 					dropdownUICorner.Name = "DropdownUICorner"
-					dropdownUICorner.CornerRadius = UDim.new(0, 6)
+					dropdownUICorner.CornerRadius = UDim.new(0, 4)
 					dropdownUICorner.Parent = dropdown
 
 					local dropdownImage = Instance.new("ImageLabel")
@@ -2984,7 +2997,7 @@ end
 						local dropTween = Tween(dropdown, TweenInfo.new(0.2, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {
 							Size = targetSize
 						})
-						local iconTween = Tween(dropdownImage, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						local iconTween = Tween(dropdownImage, TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
 							Rotation = isDropdownOpen and -90 or 0
 						})
 
@@ -3368,7 +3381,7 @@ end
 
 					local uICorner = Instance.new("UICorner")
 					uICorner.Name = "UICorner"
-					uICorner.CornerRadius = UDim.new(0, 6)
+					uICorner.CornerRadius = UDim.new(0, 4)
 					uICorner.Parent = colorC
 
 					local interact = Instance.new("TextButton")
@@ -3388,7 +3401,7 @@ end
 
 					local uICorner1 = Instance.new("UICorner")
 					uICorner1.Name = "UICorner"
-					uICorner1.CornerRadius = UDim.new(0, 8)
+					uICorner1.CornerRadius = UDim.new(0, 5)
 					uICorner1.Parent = colorCbg
 
 					colorCbg.Parent = colorpicker
@@ -3410,14 +3423,14 @@ end
 
 					local baseUICorner = Instance.new("UICorner")
 					baseUICorner.Name = "BaseUICorner"
-					baseUICorner.CornerRadius = UDim.new(0, 10)
+					baseUICorner.CornerRadius = UDim.new(0, 4)
 					baseUICorner.Parent = colorPicker
 
 					local prompt = Instance.new("Frame")
 					prompt.Name = "Prompt"
 					prompt.AnchorPoint = Vector2.new(0.5, 0.5)
 					prompt.AutomaticSize = Enum.AutomaticSize.Y
-					prompt.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+					prompt.BackgroundColor3 = Theme.Background
 					prompt.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					prompt.BorderSizePixel = 0
 					prompt.Position = UDim2.fromScale(0.5, 0.5)
@@ -3437,7 +3450,7 @@ end
 
 					local globalSettingsUICorner = Instance.new("UICorner")
 					globalSettingsUICorner.Name = "GlobalSettingsUICorner"
-					globalSettingsUICorner.CornerRadius = UDim.new(0, 10)
+					globalSettingsUICorner.CornerRadius = UDim.new(0, 4)
 					globalSettingsUICorner.Parent = prompt
 
 					local uIListLayout = Instance.new("UIListLayout")
@@ -3503,7 +3516,7 @@ end
 
 					local uICorner1 = Instance.new("UICorner")
 					uICorner1.Name = "UICorner"
-					uICorner1.CornerRadius = UDim.new(0, 6)
+					uICorner1.CornerRadius = UDim.new(0, 4)
 					uICorner1.Parent = value
 
 					local uIStroke1 = Instance.new("UIStroke")
@@ -4124,7 +4137,7 @@ end
 					confirm.TextTruncate = Enum.TextTruncate.AtEnd
 					confirm.AutoButtonColor = false
 					confirm.AutomaticSize = Enum.AutomaticSize.Y
-					confirm.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+					confirm.BackgroundColor3 = Theme.Section
 					confirm.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					confirm.BorderSizePixel = 0
 					confirm.Size = UDim2.fromScale(1, 0)
@@ -4139,7 +4152,7 @@ end
 
 					local baseUICorner = Instance.new("UICorner")
 					baseUICorner.Name = "BaseUICorner"
-					baseUICorner.CornerRadius = UDim.new(0, 10)
+					baseUICorner.CornerRadius = UDim.new(0, 4)
 					baseUICorner.Parent = confirm
 
 					confirm.Parent = interactions
@@ -4158,14 +4171,14 @@ end
 					cancel.TextTruncate = Enum.TextTruncate.AtEnd
 					cancel.AutoButtonColor = false
 					cancel.AutomaticSize = Enum.AutomaticSize.Y
-					cancel.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+					cancel.BackgroundColor3 = Theme.Section
 					cancel.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					cancel.BorderSizePixel = 0
 					cancel.Size = UDim2.fromScale(1, 0)
 
 					local baseUICorner1 = Instance.new("UICorner")
 					baseUICorner1.Name = "BaseUICorner"
-					baseUICorner1.CornerRadius = UDim.new(0, 10)
+					baseUICorner1.CornerRadius = UDim.new(0, 4)
 					baseUICorner1.Parent = cancel
 
 					local uIPadding2 = Instance.new("UIPadding")
@@ -4496,7 +4509,7 @@ end
 						local tweenTransparency = isIn and 0 or 1
 						local tweenScale = isIn and 1 or 0.95
 						local stateTransparency = isIn and 1 or 0
-						local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Sine)
+						local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quint)
 						local canvasTween = Tween(canvas, tweenInfo, { GroupTransparency = tweenTransparency })
 						local scaleTween = Tween(promptUIScale, tweenInfo, { Scale = tweenScale })
 
@@ -4693,6 +4706,7 @@ end
 						headerIcon = Instance.new("ImageLabel")
 						headerIcon.Name = "HeaderIcon"
 						headerIcon.Image = Settings.Icon
+						headerIcon.ImageColor3 = Theme.Accent
 						headerIcon.BackgroundTransparency = 1
 						headerIcon.BorderSizePixel = 0
 						headerIcon.Size = UDim2.fromOffset(18, 18)
@@ -4714,7 +4728,7 @@ end
 					headerText.Text = HeaderFunctions.Settings.Text or HeaderFunctions.Settings.Name
 					headerText.TextColor3 = Color3.fromRGB(255, 255, 255)
 					headerText.TextSize = 16
-					headerText.TextTransparency = 0.3
+					headerText.TextTransparency = 0.05
 					headerText.TextWrapped = true
 					headerText.TextXAlignment = Enum.TextXAlignment.Left
 					headerText.AutomaticSize = Enum.AutomaticSize.XY
@@ -4776,6 +4790,7 @@ function SectionFunctions:Header2(Settings, Flag)
         headerIcon = Instance.new("ImageLabel")
         headerIcon.Name = "HeaderIcon"
         headerIcon.Image = Settings.Icon
+        headerIcon.ImageColor3 = Theme.Accent
         headerIcon.BackgroundTransparency = 1
         headerIcon.BorderSizePixel = 0
         headerIcon.Size = UDim2.fromOffset(14, 14)
@@ -4843,7 +4858,7 @@ end
 
     local imageUICorner = Instance.new("UICorner")
     imageUICorner.Name = "ImageUICorner"
-    imageUICorner.CornerRadius = UDim.new(0, 6)
+    imageUICorner.CornerRadius = UDim.new(0, 4)
     imageUICorner.Parent = imageLabel
 
     function ImageFunctions:UpdateImage(NewImage)
@@ -4966,7 +4981,7 @@ end
 
 	local viewportUICorner = Instance.new("UICorner")
 	viewportUICorner.Name = "ViewportUICorner"
-	viewportUICorner.CornerRadius = UDim.new(0, 6)
+	viewportUICorner.CornerRadius = UDim.new(0, 4)
 	viewportUICorner.Parent = viewportFrame
 
 	local worldModel = Instance.new("WorldModel")
@@ -5212,24 +5227,26 @@ end
 				task.wait()
 
 				for i, tabInfo in pairs(tabs) do
-					Tween(i, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
+					Tween(i, TweenInfo.new(easetime, Enum.EasingStyle.Quint), {
 						BackgroundTransparency = (i == tabSwitcher and 0.98 or 1)
 					}):Play()
 
 					if tabInfo.tabStroke then
-						Tween(tabInfo.tabStroke, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
+						Tween(tabInfo.tabStroke, TweenInfo.new(easetime, Enum.EasingStyle.Quint), {
 							Transparency = (i == tabSwitcher and 0.95 or 1)
 						}):Play()
 					end
 					if tabInfo.switcherImage then
-						Tween(tabInfo.switcherImage, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
-							ImageTransparency = (i == tabSwitcher and 0.1 or 0.5),
+						Tween(tabInfo.switcherImage, TweenInfo.new(easetime, Enum.EasingStyle.Quint), {
+							ImageTransparency = (i == tabSwitcher and 0 or 0.5),
+							ImageColor3 = (i == tabSwitcher and Theme.Accent or Color3.fromRGB(255, 255, 255)),
 							Rotation = 0,
 						}):Play()
 					end
 					if tabInfo.switcherName then
-						Tween(tabInfo.switcherName, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
-							TextTransparency = (i == tabSwitcher and 0.1 or 0.5)
+						Tween(tabInfo.switcherName, TweenInfo.new(easetime, Enum.EasingStyle.Quint), {
+							TextTransparency = (i == tabSwitcher and 0 or 0.5),
+							TextColor3 = (i == tabSwitcher and Theme.Accent or Color3.fromRGB(255, 255, 255))
 						}):Play()
 					end
 				end
@@ -5425,7 +5442,7 @@ end
 		notification.Name = "Notification"
 		notification.AnchorPoint = Vector2.new(0.5, 0.5)
 		notification.AutomaticSize = Enum.AutomaticSize.Y
-		notification.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+		notification.BackgroundColor3 = Theme.Background
 		notification.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		notification.BorderSizePixel = 0
 		notification.Position = UDim2.fromScale(0.5, 0.5)
@@ -5449,7 +5466,7 @@ end
 
 		local notificationUICorner = Instance.new("UICorner")
 		notificationUICorner.Name = "NotificationUICorner"
-		notificationUICorner.CornerRadius = UDim.new(0, 10)
+		notificationUICorner.CornerRadius = UDim.new(0, 4)
 		notificationUICorner.Parent = notification
 
 		local notificationUIScale = Instance.new("UIScale")
@@ -5660,14 +5677,14 @@ end
 
 		local dialogUICorner = Instance.new("UICorner")
 		dialogUICorner.Name = "BaseUICorner"
-		dialogUICorner.CornerRadius = UDim.new(0, 10)
+		dialogUICorner.CornerRadius = UDim.new(0, 4)
 		dialogUICorner.Parent = dialog
 
 		local prompt = Instance.new("Frame")
 		prompt.Name = "Prompt"
 		prompt.AnchorPoint = Vector2.new(0.5, 0.5)
 		prompt.AutomaticSize = Enum.AutomaticSize.Y
-		prompt.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+		prompt.BackgroundColor3 = Theme.Background
 		prompt.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		prompt.BorderSizePixel = 0
 		prompt.Position = UDim2.fromScale(0.5, 0.5)
@@ -5687,7 +5704,7 @@ end
 
 		local globalSettingsUICorner = Instance.new("UICorner")
 		globalSettingsUICorner.Name = "GlobalSettingsUICorner"
-		globalSettingsUICorner.CornerRadius = UDim.new(0, 10)
+		globalSettingsUICorner.CornerRadius = UDim.new(0, 4)
 		globalSettingsUICorner.Parent = prompt
 
 		local globalSettingsUIPadding = Instance.new("UIPadding")
@@ -5786,11 +5803,11 @@ end
 
 		dialog.Parent = dialogCanvas
 
-		local canvasIn = Tween(dialogCanvas, TweenInfo.new(0.1, Enum.EasingStyle.Sine), { GroupTransparency = 0 })
-		local canvasOut = Tween(dialogCanvas, TweenInfo.new(0.1, Enum.EasingStyle.Sine), { GroupTransparency = 1 })
+		local canvasIn = Tween(dialogCanvas, TweenInfo.new(0.1, Enum.EasingStyle.Quint), { GroupTransparency = 0 })
+		local canvasOut = Tween(dialogCanvas, TweenInfo.new(0.1, Enum.EasingStyle.Quint), { GroupTransparency = 1 })
 
-		local scaleIn = Tween(promptUIScale, TweenInfo.new(0.1, Enum.EasingStyle.Sine), { Scale = 1 })
-		local scaleOut = Tween(promptUIScale, TweenInfo.new(0.1, Enum.EasingStyle.Sine), { Scale = 0.95 })
+		local scaleIn = Tween(promptUIScale, TweenInfo.new(0.1, Enum.EasingStyle.Quint), { Scale = 1 })
+		local scaleOut = Tween(promptUIScale, TweenInfo.new(0.1, Enum.EasingStyle.Quint), { Scale = 0.95 })
 
 		local function dialogIn()
 			canvasIn:Play()
@@ -5819,7 +5836,7 @@ end
 			button.TextTruncate = Enum.TextTruncate.AtEnd
 			button.AutoButtonColor = false
 			button.AutomaticSize = Enum.AutomaticSize.Y
-			button.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+			button.BackgroundColor3 = Theme.Section
 			button.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			button.BorderSizePixel = 0
 			button.Size = UDim2.fromScale(1, 0)
@@ -5834,7 +5851,7 @@ end
 
 			local baseUICorner1 = Instance.new("UICorner")
 			baseUICorner1.Name = "BaseUICorner"
-			baseUICorner1.CornerRadius = UDim.new(0, 10)
+			baseUICorner1.CornerRadius = UDim.new(0, 4)
 			baseUICorner1.Parent = button
 
 			button.Parent = interactions
@@ -5845,7 +5862,7 @@ end
 				HoverTransparency = 0.3,
 				HoverTransparency2 = 0.6,
 
-				EasingStyle = Enum.EasingStyle.Sine
+				EasingStyle = Enum.EasingStyle.Quint
 			}
 
 			local function ChangeState(State)
@@ -6261,7 +6278,7 @@ end
 	prompt.AnchorPoint = Vector2.new(0.5, 0)
 	prompt.Position = UDim2.new(0.5, 0, 0, 12)
 	prompt.Size = UDim2.fromOffset(UserInputService.TouchEnabled and 250 or 220, UserInputService.TouchEnabled and 38 or 32)
-	prompt.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	prompt.BackgroundColor3 = Theme.Background
 	prompt.BackgroundTransparency = 0.1
 	prompt.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	prompt.BorderSizePixel = 0
@@ -6270,7 +6287,7 @@ end
 
 	local promptUICorner = Instance.new("UICorner")
 	promptUICorner.Name = "PromptUICorner"
-	promptUICorner.CornerRadius = UDim.new(0, 10)
+	promptUICorner.CornerRadius = UDim.new(0, 4)
 	promptUICorner.Parent = prompt
 
 	local promptUIStroke = Instance.new("UIStroke")
@@ -6382,7 +6399,7 @@ end
 			moved = false
 			origin = UserInputService:GetMouseLocation()
 			relative = prompt.AbsolutePosition + prompt.AbsoluteSize * prompt.AnchorPoint - origin
-			Tween(prompt, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 0}):Play()
+			Tween(prompt, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundTransparency = 0}):Play()
 		end)
 
 		UserInputService.InputEnded:Connect(function(input)
@@ -6391,7 +6408,7 @@ end
 			if inputType ~= "MouseButton1" and inputType ~= "Touch" then return end
 
 			dragging = false
-			Tween(prompt, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 0.1}):Play()
+			Tween(prompt, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundTransparency = 0.1}):Play()
 
 			if not moved then
 				WindowFunctions:SetState(not WindowFunctions:GetState())

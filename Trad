@@ -447,7 +447,11 @@
     "Wave Strength": "Force de la vague",
     "Readable By": "Lisible par",
     "Me": "Moi",
-    "Others": "Les autres"
+    "Others": "Les autres",
+    "Rocket Controller": "Contrôle de fusée",
+    "Rocket": "Fusée",
+    "Explode On Contact": "Exploser au contact",
+    "Rocket Speed": "Vitesse de la fusée"
   },
   "Spanish": {
     "Midi Text": "Texto Midi",
@@ -897,7 +901,11 @@
     "Wave Strength": "Fuerza de la ola",
     "Readable By": "Legible por",
     "Me": "Yo",
-    "Others": "Los demás"
+    "Others": "Los demás",
+    "Rocket Controller": "Control de cohete",
+    "Rocket": "Cohete",
+    "Explode On Contact": "Explotar al contacto",
+    "Rocket Speed": "Velocidad del cohete"
   },
   "German": {
     "Midi Text": "Midi-Text",
@@ -1347,7 +1355,11 @@
     "Wave Strength": "Wellenstärke",
     "Readable By": "Lesbar für",
     "Me": "Mich",
-    "Others": "Andere"
+    "Others": "Andere",
+    "Rocket Controller": "Raketensteuerung",
+    "Rocket": "Rakete",
+    "Explode On Contact": "Bei Kontakt explodieren",
+    "Rocket Speed": "Raketengeschwindigkeit"
   },
   "Portuguese": {
     "Midi Text": "Texto Midi",
@@ -1797,7 +1809,11 @@
     "Wave Strength": "Força da onda",
     "Readable By": "Legível por",
     "Me": "Eu",
-    "Others": "Os outros"
+    "Others": "Os outros",
+    "Rocket Controller": "Controle de foguete",
+    "Rocket": "Foguete",
+    "Explode On Contact": "Explodir ao contato",
+    "Rocket Speed": "Velocidade do foguete"
   },
   "Italian": {
     "Midi Text": "Testo Midi",
@@ -2247,7 +2263,11 @@
     "Wave Strength": "Forza dell'onda",
     "Readable By": "Leggibile da",
     "Me": "Me",
-    "Others": "Gli altri"
+    "Others": "Gli altri",
+    "Rocket Controller": "Controllo razzo",
+    "Rocket": "Razzo",
+    "Explode On Contact": "Esplodi al contatto",
+    "Rocket Speed": "Velocità del razzo"
   },
   "Russian": {
     "Midi Text": "Текст Midi",
@@ -2697,7 +2717,11 @@
     "Wave Strength": "Сила волны",
     "Readable By": "Читаемо для",
     "Me": "Меня",
-    "Others": "Других"
+    "Others": "Других",
+    "Rocket Controller": "Управление ракетой",
+    "Rocket": "Ракета",
+    "Explode On Contact": "Взрыв при касании",
+    "Rocket Speed": "Скорость ракеты"
   },
   "Chinese": {
     "Midi Text": "Midi 文本",
@@ -3147,7 +3171,11 @@
     "Wave Strength": "波动强度",
     "Readable By": "可读对象",
     "Me": "我",
-    "Others": "其他人"
+    "Others": "其他人",
+    "Rocket Controller": "火箭控制",
+    "Rocket": "火箭",
+    "Explode On Contact": "接触时爆炸",
+    "Rocket Speed": "火箭速度"
   },
   "Korean": {
     "Midi Text": "Midi 텍스트",
@@ -3597,6 +3625,10 @@
     "Wave Strength": "물결 세기",
     "Readable By": "읽는 사람",
     "Me": "나",
-    "Others": "다른 사람"
+    "Others": "다른 사람",
+    "Rocket Controller": "로켓 조종",
+    "Rocket": "로켓",
+    "Explode On Contact": "접촉 시 폭발",
+    "Rocket Speed": "로켓 속도"
   }
 }
